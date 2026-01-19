@@ -8,7 +8,7 @@ const Projects = () => {
       title: 'Bloom Bouquet',
       description:
         'Bloom Bouquet is a Flutter-based mobile application used to order various types of flower bouquets online. The app provides product catalogs, item details, shopping cart, and checkout process, making it easy for users to select and purchase bouquets quickly and practically. It integrates payment with Midtrans through Android devices and uses a website for admin to manage the application.',
-      poster: '/Bloom_bouqet poster.png',
+      poster: '/Bloom_bouqet poster.webp',
       technologies: [
         {
           name: 'Flutter',
@@ -41,7 +41,7 @@ const Projects = () => {
     {
       title: 'Golden Spoon',
       description: 'Golden Spoon is a restaurant delivery service application project developed using Flutter. This application aims to provide ordering and food delivery services from the restaurant to customers.',
-      poster: '/golden_spoon.png',
+      poster: '/golden_spoon.webp',
       technologies: [
         {
           name: 'Flutter',
@@ -67,7 +67,7 @@ const Projects = () => {
     {
       title: 'Tv-Kita',
       description: 'Tv-Kita is a web-based application that functions as a movie/series catalog or visual media that allows users to search and display their favorite movies every day. The UI displays movie posters, release dates, genres, and ratings with a responsive display style.',
-      poster: '/Tv-kita.png',
+      poster: '/Tv-kita.webp',
       technologies: [
         { name: 'React', description: 'Main framework for building the UI.' },
         { name: 'Node.js', description: 'Used for package management, development scripts, and application building.' },
@@ -86,7 +86,7 @@ const Projects = () => {
     {
       title: 'MyDiary',
       description: 'MyDiary is a personal note-taking application that allows users to record their thoughts, feelings, and daily activities in written entries. Users can register, log in, create, edit, and delete their own diary entries.',
-      poster: '/MyDiary.png',
+      poster: '/MyDiary.webp',
       technologies: [
         { name: 'Flutter', description: 'For building the user interface' },
         { name: 'Firebase', description: 'For user authentication and data storage' },
@@ -104,7 +104,7 @@ const Projects = () => {
     {
       title: 'GliomaNet',
       description: 'GliomaNet is a web application for brain tumor (glioma) classification based on a machine learning model. Users fill in manual inputs to see tumor classification predictions. This application displays the probability of each tumor class visually, featuring a modern and responsive UI, and I use a model that I trained myself.',
-      poster: '/gliomaNet.png',
+      poster: '/gliomaNet.webp',
       technologies: [
         { name: 'ReactJs', description: 'JavaScript framework for creating the UI' },
         { name: 'Vite', description: 'Provides a very fast local server' },
@@ -124,7 +124,7 @@ const Projects = () => {
     {
       title: 'SmartWaste Application',
       description: 'SmartWaste Application is a Flutter-based mobile application used for waste object detection using a custom Yolov11 model that I trained myself.',
-      poster: '/Smartwaste_Application.png',
+      poster: '/Smartwaste_Application.webp',
       technologies: [
         { name: 'Flutter', description: 'For building the user interface' },
         { name: 'Yolov11 custom', description: 'Model I used for waste object detection.' },
@@ -144,7 +144,7 @@ const Projects = () => {
     {
       title: 'TepiDanauBistro',
       description: 'Tepi Danau Bistro is a restaurant website designed to attract customers by displaying delicious dishes, premium facilities, and ease of making online reservations.',
-      poster: '/TepiDanauBistro.png',
+      poster: '/TepiDanauBistro.webp',
       technologies: [
         { name: 'Laravel', description: 'For building the user interface and as backend' },
         { name: 'MySQL', description: 'For database management' },

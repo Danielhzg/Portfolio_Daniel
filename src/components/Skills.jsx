@@ -1,66 +1,4 @@
-import { useEffect, useRef } from 'react'
-
 const Skills = () => {
-  const tweenCanvasRef = useRef(null)
-
-  useEffect(() => {
-    const canvas = tweenCanvasRef.current
-    const createjs = window.createjs
-    if (!canvas || !createjs) return
-
-    const ctx = canvas.getContext('2d')
-    let squares = []
-
-    const createSquares = () => {
-      squares = []
-      const { width, height } = canvas
-      const count = Math.max(12, Math.floor(width / 80))
-
-      for (let i = 0; i < count; i++) {
-        const size = 10 + Math.random() * 14
-        const startX = -size - Math.random() * width
-        const sq = {
-          x: startX,
-          y: Math.random() * height,
-          size,
-          alpha: 0.08 + Math.random() * 0.18
-        }
-
-        squares.push(sq)
-
-        const duration = 8000 + Math.random() * 6000
-        createjs.Tween.get(sq, { loop: true })
-          .to({ x: width + size }, duration)
-          .set({ x: -size })
-      }
-    }
-
-    const resize = () => {
-      canvas.width = canvas.offsetWidth
-      canvas.height = canvas.offsetHeight
-      squares.forEach((sq) => createjs.Tween.removeTweens(sq))
-      createSquares()
-    }
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      squares.forEach((sq) => {
-        ctx.fillStyle = `rgba(0, 204, 255, ${sq.alpha})`
-        ctx.fillRect(sq.x, sq.y, sq.size, sq.size)
-      })
-    }
-
-    createjs.Ticker.framerate = 60
-    createjs.Ticker.addEventListener('tick', draw)
-    window.addEventListener('resize', resize)
-    resize()
-
-    return () => {
-      squares.forEach((sq) => createjs.Tween.removeTweens(sq))
-      createjs.Ticker.removeEventListener('tick', draw)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
 
   const skillCategories = [
     {
@@ -134,7 +72,6 @@ const Skills = () => {
 
   return (
     <section id="skills" className="skills">
-      <canvas ref={tweenCanvasRef} className="skills-tween-canvas" aria-hidden="true" />
       <div className="container">
         <h2 className="section-title">My Skills</h2>
         <p className="section-subtitle skill-subtitle">Skills and tools that I can use.</p>
