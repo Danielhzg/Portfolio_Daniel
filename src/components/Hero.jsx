@@ -7,7 +7,6 @@ const Hero = ({ scrollToSection }) => {
   const [displayText, setDisplayText] = useState('')
   const [isDeleting, setIsDeleting] = useState(false)
   const timeoutRef = useRef(null)
-  const tweenCanvasRef = useRef(null)
 
   useEffect(() => {
     const currentRole = ROLES[currentRoleIndex]
@@ -48,68 +47,11 @@ const Hero = ({ scrollToSection }) => {
     }
   }, [displayText, isDeleting, currentRoleIndex])
 
-  useEffect(() => {
-    const canvas = tweenCanvasRef.current
-    const createjs = window.createjs
-    if (!canvas || !createjs) return
 
-    const ctx = canvas.getContext('2d')
-    let squares = []
-
-    const createSquares = () => {
-      squares = []
-      const { width, height } = canvas
-      const count = Math.max(12, Math.floor(width / 80))
-
-      for (let i = 0; i < count; i++) {
-        const size = 10 + Math.random() * 14
-        const startX = -size - Math.random() * width
-        const sq = {
-          x: startX,
-          y: Math.random() * height,
-          size,
-          alpha: 0.08 + Math.random() * 0.18
-        }
-
-        squares.push(sq)
-
-        const duration = 8000 + Math.random() * 6000
-        createjs.Tween.get(sq, { loop: true })
-          .to({ x: width + size }, duration)
-          .set({ x: -size })
-      }
-    }
-
-    const resize = () => {
-      canvas.width = canvas.offsetWidth
-      canvas.height = canvas.offsetHeight
-      squares.forEach((sq) => createjs.Tween.removeTweens(sq))
-      createSquares()
-    }
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      squares.forEach((sq) => {
-        ctx.fillStyle = `rgba(0, 204, 255, ${sq.alpha})`
-        ctx.fillRect(sq.x, sq.y, sq.size, sq.size)
-      })
-    }
-
-    createjs.Ticker.framerate = 60
-    createjs.Ticker.addEventListener('tick', draw)
-    window.addEventListener('resize', resize)
-    resize()
-
-    return () => {
-      squares.forEach((sq) => createjs.Tween.removeTweens(sq))
-      createjs.Ticker.removeEventListener('tick', draw)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
 
   return (
     <section id="home" className="hero">
-      <canvas ref={tweenCanvasRef} className="hero-tween-canvas" aria-hidden="true" />
+
       <div className="hero-grid-overlay" aria-hidden="true" />
       <div className="hero-container">
         <div className="hero-content">
